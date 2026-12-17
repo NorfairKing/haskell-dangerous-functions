@@ -25,6 +25,15 @@ Dangerous could mean either of these:
 
 3. Whenever you want to make an exception, and use a forbidden function anyway, use the `ignore` key to add an exception to the `.hlint.yaml` file.
 
+4. Optionally, check some of these with [hopinion](https://github.com/NorfairKing/hopinion) instead.
+   hlint only sees names; hopinion sees the types the compiler resolved, so it allows the safe uses:
+
+   * `head`, `tail`, `init`, `last`, `!!`: `HsNoPartialListFunctions`
+   * `div`, `mod`, `quot`, `rem`, `divMod`, `quotRem`: `HsNoPartialDivision`, which allows a literal divisor other than 0 and -1
+   * `fromIntegral`, `fromInteger`, `realToFrac`: `HsNoNarrowingConversion`, which allows conversions that keep every value
+   * `foldl`, `foldMap`: `HsStrictAccumulator`
+   * `fromString` on `ByteString`: `HsNoByteStringLiteral`
+
 
 ## FAQ
 
