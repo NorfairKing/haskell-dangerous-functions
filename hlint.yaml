@@ -37,14 +37,29 @@
   - {name: Data.Text.init, within: []}
   - {name: Data.Text.last, within: []}
 
-  - {name: minimum, within: []} # Partial
-  - {name: minimumBy, within: []} # Partial
-  - {name: maximum, within: []} # Partial
-  - {name: maximumBy, within: []} # Partial
+  # Partial on empty input.
+  # Banned per module because a bare name would also ban the total functions
+  # of the same name in Data.Foldable1, which are what to use on a NonEmpty.
+  - {name: [Prelude.maximum, Prelude.minimum, Prelude.foldr1, Prelude.foldl1], within: []}
+  - {name: [Data.Foldable.maximum, Data.Foldable.minimum, Data.Foldable.maximumBy, Data.Foldable.minimumBy, Data.Foldable.foldr1, Data.Foldable.foldl1], within: []}
+  - {name: [Data.List.maximum, Data.List.minimum, Data.List.maximumBy, Data.List.minimumBy, Data.List.foldr1, Data.List.foldl1, Data.List.foldl1'], within: []}
+  - {name: [GHC.List.maximum, GHC.List.minimum, GHC.List.foldr1, GHC.List.foldl1, GHC.List.foldl1'], within: []}
+  - {name: [GHC.OldList.maximum, GHC.OldList.minimum, GHC.OldList.maximumBy, GHC.OldList.minimumBy, GHC.OldList.foldr1, GHC.OldList.foldl1, GHC.OldList.foldl1'], within: []}
 
-  # Same, but for Data.Text
-  - {name: Data.Text.maximum, within: []}
-  - {name: Data.Text.minimum, within: []}
+  # Same, but for Data.Text, Data.ByteString and Data.Vector
+  - {name: [Data.Text.maximum, Data.Text.minimum, Data.Text.foldr1, Data.Text.foldl1, Data.Text.foldl1'], within: []}
+  - {name: [Data.Text.Lazy.maximum, Data.Text.Lazy.minimum, Data.Text.Lazy.foldr1, Data.Text.Lazy.foldl1, Data.Text.Lazy.foldl1'], within: []}
+  - {name: [Data.ByteString.maximum, Data.ByteString.minimum, Data.ByteString.foldr1, Data.ByteString.foldr1', Data.ByteString.foldl1, Data.ByteString.foldl1'], within: []}
+  - {name: [Data.ByteString.Char8.maximum, Data.ByteString.Char8.minimum, Data.ByteString.Char8.foldr1, Data.ByteString.Char8.foldr1', Data.ByteString.Char8.foldl1, Data.ByteString.Char8.foldl1'], within: []}
+  - {name: [Data.ByteString.Lazy.maximum, Data.ByteString.Lazy.minimum, Data.ByteString.Lazy.foldr1, Data.ByteString.Lazy.foldr1', Data.ByteString.Lazy.foldl1, Data.ByteString.Lazy.foldl1'], within: []}
+  - {name: [Data.ByteString.Lazy.Char8.maximum, Data.ByteString.Lazy.Char8.minimum, Data.ByteString.Lazy.Char8.foldr1, Data.ByteString.Lazy.Char8.foldr1', Data.ByteString.Lazy.Char8.foldl1, Data.ByteString.Lazy.Char8.foldl1'], within: []}
+  - {name: [Data.ByteString.Short.foldr1, Data.ByteString.Short.foldr1', Data.ByteString.Short.foldl1, Data.ByteString.Short.foldl1'], within: []}
+  - {name: [Data.Vector.maximum, Data.Vector.minimum, Data.Vector.maximumBy, Data.Vector.minimumBy, Data.Vector.maximumOn, Data.Vector.minimumOn, Data.Vector.maxIndex, Data.Vector.minIndex, Data.Vector.maxIndexBy, Data.Vector.minIndexBy, Data.Vector.foldr1, Data.Vector.foldr1', Data.Vector.foldl1, Data.Vector.foldl1', Data.Vector.fold1M, Data.Vector.fold1M', Data.Vector.fold1M_, Data.Vector.fold1M'_], within: []}
+  - {name: [Data.Vector.Unboxed.maximum, Data.Vector.Unboxed.minimum, Data.Vector.Unboxed.maximumBy, Data.Vector.Unboxed.minimumBy, Data.Vector.Unboxed.maximumOn, Data.Vector.Unboxed.minimumOn, Data.Vector.Unboxed.maxIndex, Data.Vector.Unboxed.minIndex, Data.Vector.Unboxed.maxIndexBy, Data.Vector.Unboxed.minIndexBy, Data.Vector.Unboxed.foldr1, Data.Vector.Unboxed.foldr1', Data.Vector.Unboxed.foldl1, Data.Vector.Unboxed.foldl1', Data.Vector.Unboxed.fold1M, Data.Vector.Unboxed.fold1M', Data.Vector.Unboxed.fold1M_, Data.Vector.Unboxed.fold1M'_], within: []}
+  - {name: [Data.Vector.Storable.maximum, Data.Vector.Storable.minimum, Data.Vector.Storable.maximumBy, Data.Vector.Storable.minimumBy, Data.Vector.Storable.maximumOn, Data.Vector.Storable.minimumOn, Data.Vector.Storable.maxIndex, Data.Vector.Storable.minIndex, Data.Vector.Storable.maxIndexBy, Data.Vector.Storable.minIndexBy, Data.Vector.Storable.foldr1, Data.Vector.Storable.foldr1', Data.Vector.Storable.foldl1, Data.Vector.Storable.foldl1', Data.Vector.Storable.fold1M, Data.Vector.Storable.fold1M', Data.Vector.Storable.fold1M_, Data.Vector.Storable.fold1M'_], within: []}
+  - {name: [Data.Vector.Generic.maximum, Data.Vector.Generic.minimum, Data.Vector.Generic.maximumBy, Data.Vector.Generic.minimumBy, Data.Vector.Generic.maximumOn, Data.Vector.Generic.minimumOn, Data.Vector.Generic.maxIndex, Data.Vector.Generic.minIndex, Data.Vector.Generic.maxIndexBy, Data.Vector.Generic.minIndexBy, Data.Vector.Generic.foldr1, Data.Vector.Generic.foldr1', Data.Vector.Generic.foldl1, Data.Vector.Generic.foldl1', Data.Vector.Generic.fold1M, Data.Vector.Generic.fold1M', Data.Vector.Generic.fold1M_, Data.Vector.Generic.fold1M'_], within: []}
+  - {name: [Data.Vector.Strict.maximum, Data.Vector.Strict.minimum, Data.Vector.Strict.maximumBy, Data.Vector.Strict.minimumBy, Data.Vector.Strict.maximumOn, Data.Vector.Strict.minimumOn, Data.Vector.Strict.maxIndex, Data.Vector.Strict.minIndex, Data.Vector.Strict.maxIndexBy, Data.Vector.Strict.minIndexBy, Data.Vector.Strict.foldr1, Data.Vector.Strict.foldr1', Data.Vector.Strict.foldl1, Data.Vector.Strict.foldl1', Data.Vector.Strict.fold1M, Data.Vector.Strict.fold1M', Data.Vector.Strict.fold1M_, Data.Vector.Strict.fold1M'_], within: []}
+  - {name: [Data.Vector.Primitive.maximum, Data.Vector.Primitive.minimum, Data.Vector.Primitive.maximumBy, Data.Vector.Primitive.minimumBy, Data.Vector.Primitive.maximumOn, Data.Vector.Primitive.minimumOn, Data.Vector.Primitive.maxIndex, Data.Vector.Primitive.minIndex, Data.Vector.Primitive.maxIndexBy, Data.Vector.Primitive.minIndexBy, Data.Vector.Primitive.foldr1, Data.Vector.Primitive.foldr1', Data.Vector.Primitive.foldl1, Data.Vector.Primitive.foldl1', Data.Vector.Primitive.fold1M, Data.Vector.Primitive.fold1M', Data.Vector.Primitive.fold1M_, Data.Vector.Primitive.fold1M'_], within: []}
 
   - {name: GHC.Enum.pred, within: []} # Partial
   - {name: GHC.Enum.succ, within: []} # Partial

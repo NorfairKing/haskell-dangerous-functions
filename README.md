@@ -357,7 +357,7 @@ Prelude> 5 `div` 2
 
 See also https://github.com/NorfairKing/haskell-WAT#num-int
 
-#### [`minimum`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:minimum) and [`maximum`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:maximum)
+#### [`minimum`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:minimum), [`maximum`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:maximum), [`foldr1`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:foldr1) and [`foldl1`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:foldl1)
 
 These functions throw an exception in pure code whenever the input is empty:
 
@@ -374,11 +374,15 @@ Prelude Data.Functor.Const> minimum (Const 5 :: Const Int ())
 *** Exception: minimum: empty structure
 ```
 
-The same goes for [`minimumBy`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:minimumBy) and [`maximumBy`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:maximumBy).
+The same goes for [`minimumBy`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:minimumBy), [`maximumBy`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:maximumBy) and [`foldl1'`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List.html#v:foldl1-39-).
 
-You can use [`minimumMay`](http://hackage.haskell.org/package/safe-0.3.19/docs/Safe.html#v:minimumMay) from the [`safe`](http://hackage.haskell.org/package/safe) package (or a case-match on the `sort`-ed version of your list, if you don't want an extra dependency).
+On a `NonEmpty` (or another `Foldable1`), use the total functions of the same name from [`Data.Foldable1`](https://hackage.haskell.org/package/base-4.18.0.0/docs/Data-Foldable1.html) (`base >= 4.18`), imported qualified: `import qualified Data.Foldable1 as F1` and then [`F1.maximum`](https://hackage.haskell.org/package/base-4.18.0.0/docs/Data-Foldable1.html#v:maximum).
+Otherwise, handle the empty case first, for example with [`nonEmpty`](https://hackage.haskell.org/package/base-4.15.0.0/docs/Data-List-NonEmpty.html#v:nonEmpty), or fold with a starting value.
+You can also use [`minimumMay`](http://hackage.haskell.org/package/safe-0.3.19/docs/Safe.html#v:minimumMay) from the [`safe`](http://hackage.haskell.org/package/safe) package.
 
-Applies to [Data.Text.maximum](https://hackage.haskell.org/package/text-1.2.3.2/docs/Data-Text.html#v:maximum) and [Data.Text.minimum](https://hackage.haskell.org/package/text-1.2.3.2/docs/Data-Text.html#v:minimum) as well
+The `hlint.yaml` bans these functions by the module they come from rather than by bare name, so that the total `Data.Foldable1` versions are not banned along with them.
+
+Applies to [Data.Text.maximum](https://hackage.haskell.org/package/text-1.2.3.2/docs/Data-Text.html#v:maximum) and [Data.Text.minimum](https://hackage.haskell.org/package/text-1.2.3.2/docs/Data-Text.html#v:minimum) as well, and to the same functions in `Data.ByteString` and `Data.Vector`.
 
 #### [`Data.Text.Encoding.decodeUtf8`](http://hackage.haskell.org/package/text-1.2.4.1/docs/Data-Text-Encoding.html#v:decodeUtf8)
 
